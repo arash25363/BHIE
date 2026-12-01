@@ -1,92 +1,69 @@
-BHIE
-
-Begonia Hardware & Information Explorer
-
-A device-focused Android system diagnostics and hardware information toolkit for the Xiaomi Redmi Note 8 Pro.
-
 <p align="center">
-  <strong>Built for begonia · Designed for diagnostics</strong>
+  <img src="https://img.shields.io/badge/BHIE-Begonia%20Hardware%20%26%20Information%20Explorer-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="BHIE">
+</p><h1 align="center">BHIE</h1><p align="center">
+  <strong>Begonia Hardware & Information Explorer</strong>
 </p><p align="center">
-  <a href="https://github.com/arash25363/BHIE">
-    <img src="https://img.shields.io/badge/Device-begonia-blue?style=flat-square" alt="Target device">
+  A device-focused Android diagnostics and hardware information project for the Xiaomi Redmi Note 8 Pro.
+</p><p align="center">
+  <a href="https://github.com/arash25363/BHIE/releases">
+    <img src="https://img.shields.io/badge/Release-v0.3.2.2-orange?style=flat-square&logo=github" alt="Latest published development release">
   </a>
-  <a href="https://www.android.com/">
-    <img src="https://img.shields.io/badge/Platform-Android-green?style=flat-square" alt="Android">
+  <img src="https://img.shields.io/badge/Release%20Type-Development-yellow?style=flat-square" alt="Development release">
+  <img src="https://img.shields.io/badge/Device-begonia-blue?style=flat-square" alt="Target device">
+  <img src="https://img.shields.io/badge/Platform-Android-green?style=flat-square&logo=android" alt="Android">
+  <img src="https://img.shields.io/badge/Architecture-ARM64-blueviolet?style=flat-square" alt="ARM64">
+  <img src="https://img.shields.io/badge/Interface-KernelSU%20WebUI-purple?style=flat-square" alt="KernelSU WebUI">
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square" alt="MIT License">
   </a>
-  <a href="https://kernelsu.org/">
-    <img src="https://img.shields.io/badge/Root%20Environment-KernelSU-purple?style=flat-square" alt="KernelSU">
-  </a>
-  <img src="https://img.shields.io/badge/Interface-WebUI-orange?style=flat-square" alt="WebUI">
-  <img src="https://img.shields.io/badge/Development-Active-yellow?style=flat-square" alt="Development status">
+</p><p align="center">
+  <a href="https://github.com/arash25363/BHIE/releases">Releases</a> ·
+  <a href="https://github.com/arash25363/BHIE/issues">Issues</a> ·
+  <a href="https://github.com/arash25363/BHIE">Repository</a>
 </p>---
-
-Table of Contents
-
-- "Overview" (#overview)
-- "Project Objectives" (#project-objectives)
-- "Target Device" (#target-device)
-- "Technical Overview" (#technical-overview)
-- "Interface" (#interface)
-- "Diagnostic Domains" (#diagnostic-domains)
-- "Logging and Diagnostic Tools" (#logging-and-diagnostic-tools)
-- "Recovery Image Recognition" (#recovery-image-recognition)
-- "Data Collection and Privacy" (#data-collection-and-privacy)
-- "Requirements" (#requirements)
-- "Installation" (#installation)
-- "Project Structure" (#project-structure)
-- "Development Status" (#development-status)
-- "Testing" (#testing)
-- "Known Limitations" (#known-limitations)
-- "Roadmap" (#roadmap)
-- "Bug Reports" (#bug-reports)
-- "Contributing" (#contributing)
-- "Security" (#security)
-- "License" (#license)
-- "Contact and Repository" (#contact-and-repository)
-
----
 
 Overview
 
-BHIE (Begonia Hardware & Information Explorer) is an Android system diagnostics and hardware information project developed specifically for the Xiaomi Redmi Note 8 Pro, internally identified as "begonia".
+BHIE (Begonia Hardware & Information Explorer) is an Android system diagnostics and hardware information project developed primarily for the Xiaomi Redmi Note 8 Pro, internally identified as "begonia".
 
-The project aims to collect, organize, analyze, and present low-level Android system information through a lightweight and accessible WebUI.
+The project aims to make low-level system information easier to collect, inspect, analyze, and report through an organized KernelSU WebUI.
 
-Instead of requiring users to manually inspect multiple kernel interfaces, system files, and command-line outputs, BHIE provides an organized interface for viewing device information and diagnostic data.
+BHIE focuses on device-specific diagnostics rather than claiming universal compatibility with every Android device.
 
-The project focuses on:
+Project goals
 
-- Hardware information.
-- CPU and GPU monitoring.
-- RAM and swap statistics.
-- Thermal information.
-- Battery information.
-- Storage and filesystem statistics.
-- System diagnostics.
-- Diagnostic logging.
-- Structured report generation.
-- Exportable diagnostic information.
+- Collect useful hardware and system information.
+- Inspect available CPU and GPU information.
+- Report RAM, swap, and zRAM statistics.
+- Read available thermal and battery information.
+- Inspect storage and filesystem information.
+- Discover relevant system interfaces and paths.
+- Collect diagnostic logs.
+- Organize diagnostic information into readable reports.
+- Distinguish unavailable data from actual zero values.
+- Keep diagnostic operations transparent and maintainable.
 
-BHIE is designed as a device-specific project. Its primary development and validation target is the Redmi Note 8 Pro rather than generic compatibility with all Android devices.
+Table of Contents
 
-Project Objectives
-
-The main objectives of BHIE are:
-
-1. Hardware visibility: Present useful information about the device's hardware and system configuration.
-2. System monitoring: Collect available resource and performance metrics.
-3. Diagnostic analysis: Help identify unusual or unavailable system information.
-4. Structured reporting: Organize diagnostic results into readable reports.
-5. Device-specific accuracy: Prioritize the actual hardware and software environment of begonia.
-6. Lightweight operation: Avoid unnecessary background processes and persistent services.
-7. Transparency: Distinguish directly collected values from calculated, estimated, or unavailable values.
-8. Maintainability: Keep the project modular, documented, and open to contributions.
+- "Target Device" (#target-device)
+- "Technical Overview" (#technical-overview)
+- "Diagnostic Domains" (#diagnostic-domains)
+- "Logging Tools" (#logging-tools)
+- "Recovery Image Recognition" (#recovery-image-recognition)
+- "Release Information" (#release-information)
+- "Requirements" (#requirements)
+- "Installation" (#installation)
+- "Data Collection and Privacy" (#data-collection-and-privacy)
+- "Known Limitations" (#known-limitations)
+- "Development Roadmap" (#development-roadmap)
+- "Bug Reports" (#bug-reports)
+- "License" (#license)
 
 ---
 
 Target Device
 
-BHIE is primarily developed for the following device:
+BHIE is primarily designed for the following device:
 
 Property| Specification
 Manufacturer| Xiaomi
@@ -101,9 +78,9 @@ Primary Target| "begonia"
 
 Device Identification
 
-The device codename is the primary identity check.
+The device codename "begonia" is the primary device identity check.
 
-The MT6785 platform identifier may be used as an additional verification signal, but it is not sufficient by itself to establish device compatibility.
+The MT6785 platform identifier can be used as an additional verification signal, but it is not sufficient by itself to establish compatibility.
 
 A different device using the same SoC must not automatically be considered compatible with BHIE.
 
@@ -113,100 +90,67 @@ Technical Overview
 
 Platform
 
-BHIE is designed around an Android environment with KernelSU integration.
-
 Component| Description
 Operating System| Android
 Root Environment| KernelSU
-User Interface| KernelSU WebUI
+Interface| KernelSU WebUI
 Target Architecture| ARM64
-Target Device| Xiaomi Redmi Note 8 Pro
-Primary Interface| Web-based local interface
+Primary Device| Redmi Note 8 Pro
+Project Type| Android system diagnostics
 
-BHIE is intended to operate through a WebUI rather than a standalone Android APK.
+BHIE is intended to operate through a local WebUI rather than as a standalone Android APK.
 
 System Information Sources
 
-Depending on kernel and ROM availability, diagnostic components may obtain information from interfaces such as:
+Depending on the running ROM, kernel, driver, and permissions, diagnostic components may inspect interfaces such as:
 
 - "/proc"
 - "/sys"
 - "/sys/class"
 - "/sys/devices"
 
-Examples of relevant interfaces include:
+Examples of relevant system interfaces:
 
-- "/proc/stat"
-- "/proc/meminfo"
-- "/proc/diskstats"
-- CPU frequency and policy interfaces.
-- Thermal sensor interfaces.
-- Battery sysfs interfaces.
-- GPU-related sysfs interfaces.
-- Memory and zRAM interfaces.
+Interface| Diagnostic Purpose
+"/proc/stat"| CPU time statistics
+"/proc/meminfo"| Memory information
+"/proc/diskstats"| Block device I/O statistics
+CPU frequency interfaces| Frequency and policy information
+Thermal interfaces| Available temperature readings
+Battery interfaces| Battery status and measurements
+GPU interfaces| Driver-exposed graphics information
+zRAM interfaces| Compressed-memory statistics
 
-The availability and meaning of individual values depend on the running kernel, ROM, permissions, and driver implementation.
-
----
-
-Interface
-
-BHIE uses a modular WebUI organized into separate diagnostic sections.
-
-The interface is designed to make system information easier to navigate and understand.
-
-Main Sections
-
-Section| Description
-Overview| General device and system summary
-CPU| Processor information and monitoring
-GPU| Graphics processor information
-RAM| Memory and swap statistics
-Temperature| Available thermal sensor readings
-Battery| Battery status and available health information
-Storage| Storage, filesystem, and I/O information
-Analysis| Analysis of collected system information
-Diagnostics| Diagnostic tools and reports
-Export| Exporting diagnostic information
-
-Interface Features
-
-The project interface includes support for:
-
-- Persian and English localization.
-- Light and dark themes.
-- Organized diagnostic sections.
-- Periodic sampling while the interface is open.
-- Diagnostic logs and report previews.
-
-The implementation and availability of individual interface features may differ between releases.
+The availability and interpretation of these values depend on the running system.
 
 ---
 
 Diagnostic Domains
 
+BHIE's diagnostic scope is organized into several hardware and system categories.
+
 CPU
 
-The CPU diagnostic domain focuses on available processor information, including:
+Available CPU information may include:
 
 - CPU topology.
-- Online CPU cores.
+- Online processor cores.
 - Current frequency.
 - Minimum and maximum frequency.
-- CPU frequency policies.
+- Frequency policies.
 - Available governors.
 - CPU utilization when sufficient samples are available.
 
-CPU utilization is calculated from changes between multiple samples rather than inferred from a single snapshot.
+CPU utilization must be calculated from changes between multiple samples, not inferred from a single snapshot.
 
 GPU
 
-The GPU diagnostic domain focuses on available graphics processor information, such as:
+Depending on the graphics driver, available information may include:
 
 - GPU identification.
-- Available frequency information.
-- GPU utilization when exposed by the driver.
-- GPU memory information when available.
+- Frequency information.
+- Utilization.
+- GPU memory information.
 - Available operating performance points.
 
 Not every kernel exposes all GPU metrics.
@@ -227,14 +171,9 @@ Temperature
 
 Thermal diagnostics collect available temperature readings from exposed system interfaces.
 
-BHIE should distinguish between:
+BHIE should distinguish between sensor readings, sensor labels, unavailable values, and invalid readings.
 
-- Sensor readings.
-- Sensor labels.
-- Sensor availability.
-- Invalid or unavailable values.
-
-A sensor's reported name does not necessarily identify the exact physical component being measured.
+A sensor label does not necessarily identify the exact physical component being measured.
 
 Battery
 
@@ -255,7 +194,7 @@ Storage
 Storage diagnostics focus on:
 
 - Filesystem information.
-- Available and used space.
+- Used and available space.
 - Mount information.
 - Block device information.
 - I/O statistics when available.
@@ -264,29 +203,21 @@ I/O rates require multiple samples over time.
 
 ---
 
-Logging and Diagnostic Tools
+Logging Tools
 
 BHIE includes diagnostic logging components intended to help investigate system and ROM-related issues.
 
-ROM Problem Logger
-
-Collects selected diagnostic information to help investigate problems associated with the running ROM and system environment.
-
-Path Discovery Logger
-
-Discovers relevant system paths and records information about available diagnostic interfaces.
-
-Its purpose is to help identify where useful information is exposed by the current kernel and ROM.
-
-WebUI Logger
-
-Provides a WebUI-oriented logging interface for viewing and working with diagnostic logs.
+Component| Purpose
+ROM Problem Logger| Collects selected information for investigating ROM and system issues
+Path Discovery Logger| Discovers relevant system paths and records available diagnostic interfaces
+WebUI Logger| Provides a WebUI-oriented logging interface
+"bhie-collect.sh"| Acts as a diagnostic collection dispatcher
 
 Diagnostic Collection
 
-The diagnostic collection system is designed to organize information from different diagnostic components into a structured output.
+The collection process is intended to organize information from different diagnostic components into a structured output.
 
-Diagnostic collection must distinguish between:
+Diagnostic results should distinguish between:
 
 - Successfully collected information.
 - Missing interfaces.
@@ -300,48 +231,59 @@ A discovered path or writable metadata flag must not be interpreted as proof tha
 
 Recovery Image Recognition
 
-BHIE includes a narrowly scoped Recovery Image identification feature.
+BHIE's Recovery Image Recognition feature has a deliberately limited scope.
 
-Its purpose is to determine whether a selected file appears to be an Android boot-format recovery image based on basic file-format recognition.
+Its purpose is to identify whether a selected file appears to use an Android boot-image format.
 
-This feature is limited to format identification.
+This is format recognition only.
 
 It does not:
 
-- Verify compatibility with begonia.
-- Verify compatibility with a particular ROM or kernel.
+- Verify compatibility with "begonia".
+- Verify compatibility with a specific ROM or kernel.
 - Validate partition layout.
-- Verify whether an image can be booted.
+- Guarantee that an image can boot.
 - Flash or install an image.
 - Restore a recovery partition.
 - Perform recovery operations.
 
-Recognition of an image format must not be presented as proof of device compatibility or successful bootability.
+Recognizing a file format must never be presented as proof of device compatibility.
 
 ---
 
-Data Collection and Privacy
+Release Information
 
-BHIE is designed to collect system information for local diagnostics.
+<details open>
+<summary><strong>Current published development release — v0.3.2.2</strong></summary>The "v0.3.2.2" release is a development release for the Redmi Note 8 Pro.
 
-Diagnostic reports may contain device and software information, including:
+Release information
 
-- Device identifiers and properties.
-- Android and ROM build information.
-- Kernel information.
-- Hardware statistics.
-- System paths.
-- Diagnostic messages.
+Property| Value
+Version| "0.3.2.2"
+Release type| Development
+Android target| Android 11+
+Architecture| ARM64
+Interface| KernelSU WebUI
+Target device| "begonia"
 
-Privacy Principles
+Included development components
 
-- Collect only information relevant to the diagnostic task.
-- Avoid unnecessary collection of personal information.
-- Make diagnostic output understandable.
-- Avoid presenting redaction as a guarantee of complete anonymization.
-- Review exported logs before publishing or sharing them.
+- ROM Problem Logger.
+- Path Discovery Logger.
+- WebUI Logger.
+- "bhie-collect.sh" collection dispatcher.
 
-Users should inspect diagnostic reports for personal information before uploading them to public issue trackers.
+"View v0.3.2.2 Release" (https://github.com/arash25363/BHIE/releases/tag/v0.3.2.2)
+
+"Download BHIE-v0.3.2.2.zip" (https://github.com/arash25363/BHIE/releases/download/v0.3.2.2/BHIE-v0.3.2.2.zip)
+
+</details>Testing Status
+
+Versions "0.3.2.1" and "0.3.2.2" have been tested by the project owner on their device.
+
+This statement describes owner testing. It does not imply independent validation across every ROM, kernel, or device configuration.
+
+BHIE is under development. Features and implementation may change between releases.
 
 ---
 
@@ -350,132 +292,49 @@ Requirements
 The intended environment includes:
 
 - Xiaomi Redmi Note 8 Pro ("begonia").
-- An Android-based operating system.
+- Android-based operating system.
 - KernelSU.
 - KernelSU WebUI support.
 - Required permissions for the diagnostic interfaces being accessed.
 
-Some diagnostic information may require root privileges.
-
-The availability of individual metrics depends on the installed ROM and kernel.
+The published release documentation should be checked for version-specific requirements before installation.
 
 ---
 
 Installation
 
-Installation instructions must correspond to an actual published release.
+1. Open the "BHIE Releases" (https://github.com/arash25363/BHIE/releases) page.
+2. Select the release you want to use.
+3. Read the release notes.
+4. Download the corresponding release package.
+5. Follow the installation instructions provided with that release.
 
-Before installing, verify:
-
-1. The release version.
-2. The target device.
-3. The required root environment.
-4. The installation instructions included with that release.
-
-Release packages and installation instructions should be published in the repository's Releases section when ready.
-
-"View BHIE Releases" (https://github.com/arash25363/BHIE/releases)
+Do not assume that installation instructions for one release necessarily apply to another release.
 
 ---
 
-Project Structure
+Data Collection and Privacy
 
-The repository is organized to separate implementation, documentation, configuration, and project management files.
+BHIE is designed to collect system information for local diagnostics.
 
-The planned structure is:
+Diagnostic reports may contain:
 
-BHIE/
-├── README.md
-├── CHANGELOG.md
-├── ROADMAP.md
-├── CONTRIBUTING.md
-├── SECURITY.md
-├── SUPPORT.md
-├── LICENSE
-│
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── DEVICE_COMPATIBILITY.md
-│   ├── DIAGNOSTICS.md
-│   ├── DATA_SOURCES.md
-│   ├── METRICS.md
-│   ├── PERMISSIONS.md
-│   ├── LOGGING.md
-│   ├── EXPORT_FORMAT.md
-│   ├── TESTING.md
-│   └── KNOWN_LIMITATIONS.md
-│
-├── specs/
-│   ├── CPU.md
-│   ├── GPU.md
-│   ├── RAM.md
-│   ├── BATTERY.md
-│   ├── STORAGE.md
-│   └── THERMAL.md
-│
-├── config/
-├── screenshots/
-│
-└── .github/
-    ├── ISSUE_TEMPLATE/
-    └── PULL_REQUEST_TEMPLATE.md
+- Device properties.
+- Android and ROM build information.
+- Kernel information.
+- Hardware statistics.
+- System paths.
+- Diagnostic messages.
 
-This represents the intended documentation and repository organization. Not every listed file or directory is necessarily present in the current repository.
+Privacy Principles
 
----
+- Collect information relevant to the diagnostic task.
+- Avoid unnecessary personal information.
+- Make diagnostic output understandable.
+- Do not present redaction as a guarantee of complete anonymization.
+- Review exported logs before sharing them publicly.
 
-Development Status
-
-BHIE is under active development.
-
-Development is organized around incremental releases, diagnostic improvements, interface refinements, and documentation.
-
-Release History
-
-Version| Status| Notes
-"0.3.0"| Development release| Initial multi-section diagnostic interface
-"0.3.2.1"| Tested by project owner| Expanded diagnostic development
-"0.3.2.2"| Tested by project owner| ROM Problem Logger, Path Discovery Logger, WebUI Logger, and diagnostic collection improvements
-
-Testing statements in this table refer to testing performed by the project owner on their device. They do not imply independent testing across every ROM, kernel, or device configuration.
-
-For detailed changes, see "CHANGELOG.md" (CHANGELOG.md).
-
----
-
-Testing
-
-Testing is an important part of BHIE development.
-
-The project is primarily evaluated on the Xiaomi Redmi Note 8 Pro ("begonia").
-
-Testing may cover:
-
-- Device identification.
-- Diagnostic interface availability.
-- CPU and GPU information.
-- RAM and swap reporting.
-- Battery information.
-- Thermal readings.
-- Storage information.
-- Logging behavior.
-- WebUI behavior.
-- Exported diagnostic reports.
-
-Reporting Test Results
-
-When documenting a test, include:
-
-- BHIE version.
-- Device codename.
-- Android version.
-- ROM and build.
-- Kernel version.
-- KernelSU version.
-- Test result.
-- Relevant logs or screenshots.
-
-A successful test on one software configuration does not automatically establish compatibility with every other configuration.
+Always inspect diagnostic reports for personal information before uploading them to public issue trackers.
 
 ---
 
@@ -487,7 +346,7 @@ Important limitations include:
 
 - Some kernels do not expose all hardware metrics.
 - Sensor labels may not identify physical components precisely.
-- Current and average battery readings may use driver-specific conventions.
+- Battery current readings may use driver-specific conventions.
 - CPU utilization requires multiple samples.
 - I/O rates require measurements over time.
 - GPU information depends on driver interfaces.
@@ -500,9 +359,9 @@ Unavailable information should be reported as unavailable rather than replaced w
 
 ---
 
-Roadmap
+Development Roadmap
 
-The roadmap describes planned development. Items are not considered implemented until they are included in a release.
+The following list describes development goals. An item should only be considered implemented when it is actually included in a release.
 
 Core Development
 
@@ -540,7 +399,7 @@ Quality and Documentation
 
 - [ ] Expand technical specifications.
 - [ ] Improve testing documentation.
-- [ ] Add more diagnostic examples.
+- [ ] Add diagnostic examples.
 - [ ] Improve contribution guidelines.
 
 ---
@@ -549,14 +408,12 @@ Bug Reports
 
 Bug reports and technical feedback are welcome.
 
-Before opening an issue, provide as much relevant information as possible.
+Before opening an issue, include as much relevant information as possible.
 
-Recommended information:
-
-Field| Example
-BHIE Version| "0.3.2.2"
-Device| "begonia"
-Android Version| Android 16
+Field| Information
+BHIE Version| Installed version
+Device| Device codename
+Android Version| Android version
 ROM| ROM name and build
 Kernel| Kernel version
 KernelSU| Installed version
@@ -575,7 +432,7 @@ Contributing
 
 BHIE is an open development project.
 
-Contributions may include:
+Potential contributions include:
 
 - Bug fixes.
 - Diagnostic improvements.
@@ -585,41 +442,25 @@ Contributions may include:
 - Technical analysis.
 - Feature proposals.
 
-Before submitting changes, review the contribution guidelines.
-
-"Read CONTRIBUTING.md" (CONTRIBUTING.md)
-
----
-
-Security
-
-Security-related problems should be reported responsibly.
-
-Do not publish sensitive security details or private diagnostic information in public issues.
-
-See "SECURITY.md" (SECURITY.md) for the project's security reporting policy.
+Contributions should be relevant to the project's device-specific goals and should clearly document any changes to diagnostic behavior.
 
 ---
 
 License
 
-The applicable license and redistribution terms are defined in the repository's "LICENSE" file.
+BHIE is distributed under the MIT License.
 
-If no license file is present, the project's reuse and redistribution permissions should not be assumed.
-
----
-
-Contact and Repository
-
-Project: BHIE
-Repository: "github.com/arash25363/BHIE" (https://github.com/arash25363/BHIE)
-Primary Device: Xiaomi Redmi Note 8 Pro ("begonia")
-
-For questions, bug reports, and development discussions, use the repository's GitHub Issues and Discussions when available.
+See the "LICENSE" (LICENSE) file for the complete license text.
 
 ---
+
+Repository
 
 <p align="center">
+  <a href="https://github.com/arash25363/BHIE">
+    <img src="https://img.shields.io/badge/GitHub-arash25363%2FBHIE-181717?style=for-the-badge&logo=github" alt="GitHub Repository">
+  </a>
+</p><p align="center">
   <strong>BHIE</strong><br>
   Begonia Hardware & Information Explorer<br><br>
   <em>Built for begonia. Designed for diagnostics.</em>
